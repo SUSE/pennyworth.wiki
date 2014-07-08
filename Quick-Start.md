@@ -30,6 +30,15 @@ First you need to tell Pennyworth what it is supposed to build by adding your bo
 ...
 ```
 **Build your box through Pennyworth**<br>
+Now you are ready to start the image build. Be aware that the exact installation process is depending on the template / operating system you choose. Usually for the Linux distributions the default automated installation method is choosen, meaning e.g. autoyast for suse installations. The required files for this are included in the _pennyworth.veewee/definition/mybox_ directory and come with the definition template.<br>
+Once the installation is running, you can watch its progress by connecting to the installer running in a vm with vncviewer. Depending on the number of already running kvm guests on your system the port might differ, if you only run the veewee box build you usually get access to it with<br>
+```vncviewer :0```
+<br>
+Start the image build with<br>
+```pennyworth build-base```
+
+You can also watch the pennyworth log at /tmp/pennyworth.log at this time.
+
 
 
 
