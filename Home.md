@@ -20,7 +20,7 @@ Require the spec.rb from pennyworth. Adjust the path to where you checked out pe
     describe "Write Hello World to file" do
       it "works flawlessly" do
 
-Start the previously create vagrant box, here called mybox. You can see all your existing boxes using `pennyworth list` on the command line.
+Start the previously create vagrant box, here called mybox. You can see all your existing boxes using _pennyworth list_ on the command line.
 
         vm = start_system(box: "mybox")
 
