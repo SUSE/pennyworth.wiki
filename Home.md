@@ -11,19 +11,17 @@ Given you have some project that does modify a filesystem and you need to integr
 
 
 **1. Checkout pennyworth**
+`git co git@github.com:SUSE/pennyworth.git`
 
-git co git@github.com:SUSE/pennyworth.git
+**2. Setup Pennyworth**
 
-2.) Setup Pennywort
+**3. Build or import a vagrant box**
 
-3.) Build or import a Vagrant box
+**4. Write a rspec integration test using pennyworth to run inside the created box**
 
-3.) Write a rspec integration test using pennyworth to run inside the created box 
+Assuming you want to create some program that does create a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file it wrote inside the vm is compared to what is supposed to be written into it.
 
-E.g. you want to create some program that does create a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file it wrote inside the vm is compared to what is supposed to be written into it.
-
-Test case:
-
+**Test case**
 `require_relative "../alfred/pennyworth/lib/spec"
 
   describe "Write Hello World to file" do
@@ -54,9 +52,11 @@ Test case:
 
 
 
-4) Write your functionality to make the test pass
-echo -e '#!/bin/sh \necho "Hello $1" > /tmp/simple_project.out' > simple_project.sh
-chmod 755 simple_project.sh
+**4. Write your functionality to make the test pass**
+In our example it is sufficient to have a script called _create_a_file.sh_ with the following content:
+
+`#!/bin/sh 
+echo "Hello World" > /tmp/testfile`
 
 
 
