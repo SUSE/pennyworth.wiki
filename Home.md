@@ -19,7 +19,33 @@ Given you have some project that does modify a file and you need to integration 
 Assuming you want to create some program that does create a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file it wrote inside the vm is compared to what is supposed to be written into it.
 
 **Test case**<br>
+require_relative "../alfred/pennyworth/lib/spec"
 
+describe "Write Hello World to file" do
+  it "works flawlessly" do
+
+    # Start the previously create vagrant box.
+    vm = start_system(box: "sles12")
+
+    # Copy the file to be tested to /tmp inside the booted box and execute it.
+    vm.inject_file("./create_a_file.sh", "/tmp")
+    vm.run_command("/tmp/create_a_file.sh", as: "vagrant")
+
+    # Retrieve the actual output from the file written by the tested file.
+    actual = vm.run_command(
+      "cat /tmp/testfile",
+      stdout: :capture,
+      as: "vagrant"
+    )
+
+    # Compare the expected value with what was actually written to file.
+    expected = "Hello World\n"
+    expect(actual).to eq(expected)
+
+    # Shutdown the vagrant box.
+    vm.stop
+  end
+end
 
 ##Write your functionality to make the test pass
 In our example it is sufficient to have a script called _create_a_file.sh_ with the following content:
