@@ -5,14 +5,59 @@ Welcome to the Pennyworth wiki.
 Installation instructions and basic usage is described in the [Pennyworth README](https://github.com/SUSE/pennyworth/blob/master/README.md)
 <br>
 
-**A simple example**
+**A simple exampleon how to use pennyworth with rspec**
 
 Given you have some project that does modify a filesystem and you need to integration test this on a real system. You can use Pennyworth to simplify the creation and management of your test environment:
 
-1.) Install and setup Pennyworth
 
-2.) Create your virtual test environment
+1.) Checkout pennyworth
 
-3.) Write a rspec integration test using your test environment
+git co git@github.com:SUSE/pennyworth.git
+
+2.) Setup Pennywort
+
+3.) Build or import a Vagrant box
+
+3.) Write a rspec integration test using pennyworth to run inside the created box 
+
+E.g. you want to create some program that does create a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file it wrote inside the vm is compared to what is supposed to be written into it.
+
+Test case:
+
+`require_relative "../alfred/pennyworth/lib/spec"
+
+  describe "Write Hello World to file" do
+    it "works flawlessly" do
+      # Start the previously create vagrant box.
+      vm = start_system(box: "sles12")
+
+      # Copy the file to be tested to /tmp inside the booted box and execute it.
+      vm.inject_file("./create_a_file.sh", "/tmp")
+      vm.run_command("/tmp/create_a_file.sh", as: "vagrant")
+
+      # Retrieve the actual output from the file written by the tested file.
+      actual = vm.run_command(
+        "cat /tmp/testfile",
+        stdout: :capture,
+        as: "vagrant"
+      )
+
+      # Compare the expected value with what was actually written to file.
+      expected = "Hello World\n"
+      expect(actual).to eq(expected)
+
+      # Shutdown the vagrant box.
+      vm.stop
+    end
+  end
+`
+
+
+
+4) Write your functionality to make the test pass
+echo -e '#!/bin/sh \necho "Hello $1" > /tmp/simple_project.out' > simple_project.sh
+chmod 755 simple_project.sh
+
+
 
 
