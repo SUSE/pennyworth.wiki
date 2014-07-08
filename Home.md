@@ -20,12 +20,15 @@ Assuming you want to create some program that does create a file and writes some
 
 **Test case**<br>
 
-    require_relative "../alfred/pennyworth/lib/spec"
+Require the spec.rb from pennyworth
+
+    require_relative "../pennyworth/lib/spec"
     
     describe "Write Hello World to file" do
       it "works flawlessly" do
 
-        # Start the previously create vagrant box.
+Start the previously create vagrant box.
+
         vm = start_system(box: "sles12")
 
 Copy the file to be tested to /tmp inside the booted box and execute it.
