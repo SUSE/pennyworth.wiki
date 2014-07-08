@@ -1,6 +1,6 @@
 ##How to setup a virtual test environment
 
-###Creat a veewee template
+###Create a veewee template<br>
 You can build a vagrant box in different ways, for pennyworth however at the moment only veewee is supported as image build helper. <br>
 In order to build such an image, a veewee definition is required that instructs veewee on how the image is supposed to look like and what way the image is going to be installed.
 
@@ -8,19 +8,19 @@ Fortunatly there is already a number of existing veewee definitions available as
 
 The basic steps to get a basic box up and running are:
 
-**Go to the veewee directory in pennyworth
+**Go to the veewee directory in pennyworth**<br>
 ```cd pennyworth/veewee```
 
-**List definition templates**
+**List definition templates**<br>
 ```bundle exec veewee kvm templates```
 
-**Create your own box definition based on a template**
+**Create your own box definition based on a template**<br>
 ```bundle exec veewee kvm define 'mybox' 'Debian-7.0-amd64-netboot'```
 
-**Edit the definition and adjust it to your needs**
+**Edit the definition and adjust it to your needs**<br>
 You will find the definition file at _pennyworth/veewee/definitions/mybox_. For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
 
-**Let pennyworth know about your newly defined box**
+**Let pennyworth know about your newly defined box**<br>
 First you need to tell Pennyworth what it is supposed to build by adding your boxname to pennyworth/config/setup.yml. Under the section 'base images' write the name of your defined boxes that you want to be built:
 
 ```
@@ -29,8 +29,7 @@ First you need to tell Pennyworth what it is supposed to build by adding your bo
    - mybox
 ...
 ```
-**Build your box through Pennyworth**
-
+**Build your box through Pennyworth**<br>
 
 
 
