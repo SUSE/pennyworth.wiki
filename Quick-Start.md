@@ -18,7 +18,9 @@ The basic steps to get a basic box up and running are:
 ```bundle exec veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'```
 
 **Edit the definition and adjust it to your needs**<br>
-You will find the definition file at _pennyworth/veewee/definitions/mybox_. For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
+You will find the definition file at<br> 
+_pennyworth/veewee/definitions/mybox_.<br>
+For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
 
 **Let pennyworth know about your newly defined box**<br>
 First you need to tell Pennyworth what it is supposed to build by adding your boxname to pennyworth/config/setup.yml. Under the section 'base images' write the name of your defined boxes that you want to be built:
@@ -30,7 +32,9 @@ First you need to tell Pennyworth what it is supposed to build by adding your bo
 ...
 ```
 **Build your box through Pennyworth**<br>
-Now you are ready to start the image build. Be aware that the exact installation process is depending on the template / operating system you choose. Usually for the Linux distributions the default automated installation method is choosen, meaning e.g. autoyast for suse installations. The required files for this are included in the _pennyworth.veewee/definition/mybox_ directory and come with the definition template.<br>
+Now you are ready to start the image build. Be aware that the exact installation process is depending on the template / operating system you choose. Usually for the Linux distributions the default automated installation method is choosen, meaning e.g. autoyast for suse installations. The required files for this are included in the<br> 
+_pennyworth/veewee/definition/mybox_ <br>
+directory and come with the definition template.<br>
 Once the installation is running, you can watch its progress by connecting to the installer running in a vm with vncviewer. Depending on the number of already running kvm guests on your system the port might differ, if you only run the veewee box build you usually get access to it with<br>
 ```vncviewer :0```
 <br>
