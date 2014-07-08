@@ -13,37 +13,31 @@ Assuming you want to create some program that does create a file and writes some
 
 **Test case**<br>
 
-Require the spec.rb from pennyworth. Adjust the path to where you checked out pennyworth from git.
-
+    # Require the spec.rb from pennyworth. Adjust the path to where you checked out pennyworth from git.
     require_relative "../pennyworth/lib/spec"
     
     describe "Write Hello World to file" do
       it "works flawlessly" do
 
-Start the previously create vagrant box, here called mybox. You can see all your existing boxes using _pennyworth list_ on the command line.
-
+        # Start the previously create vagrant box, here called mybox. You can see all your existing boxes using _pennyworth list_ on the command line.
         vm = start_system(box: "mybox")
 
-Copy the file to be tested to /tmp inside the booted box and execute it.
-
+        # Copy the file to be tested to /tmp inside the booted box and execute it.
         vm.inject_file("./create_a_file.sh", "/tmp")
         vm.run_command("/tmp/create_a_file.sh", as: "vagrant")
 
-Retrieve the actual output from the file written by the tested file.
-
+        # Retrieve the actual output from the file written by the tested file.
         actual = vm.run_command(
           "cat /tmp/testfile",
           stdout: :capture,
           as: "vagrant"
         )
 
-Compare the expected value with what was actually written to file.
-
+        # Compare the expected value with what was actually written to file.
         expected = "Hello World\n"
         expect(actual).to eq(expected)
 
-Shutdown the vagrant box.
-
+        # Shutdown the vagrant box.
         vm.stop
       end
     end
