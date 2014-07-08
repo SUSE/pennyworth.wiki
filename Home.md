@@ -21,7 +21,6 @@ Assuming you want to create some program that does create a file and writes some
 **Test case**<br>
 
 ``require_relative "../alfred/pennyworth/lib/spec"
-
 describe "Write Hello World to file" do
   it "works flawlessly" do
 
