@@ -1,4 +1,4 @@
-## Example on how to use pennyworth with rspec
+##How to use pennyworth with rspec
 Given you have some project that does modify a file and you need to integration test this on a real system. You can use Pennyworth to simplify the creation and management of your test environment.
 
 ###Write a rspec integration test using pennyworth to run inside a vagrant box
