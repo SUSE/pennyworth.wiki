@@ -9,7 +9,7 @@ Installation instructions and basic usage is described in the [Pennyworth README
 Given you have some project that does modify a file and you need to integration test this on a real system. You can use Pennyworth to simplify the creation and management of your test environment.
 
 ###Write a rspec integration test using pennyworth to run inside a vagrant box
-Assuming you want to create some program that does create a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file it wrote inside the vm is compared to what is supposed to be written into it.
+Assuming you want to create some program that does create a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file it wrote inside the vm is compared to the expected content.
 
 **Test case**<br>
 
