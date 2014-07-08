@@ -5,12 +5,12 @@ Welcome to the Pennyworth wiki.
 Installation instructions and basic usage is described in the [Pennyworth README](https://github.com/SUSE/pennyworth/blob/master/README.md)
 <br>
 
-**A simple exampleon how to use pennyworth with rspec**
+**Example on how to use pennyworth with rspec**
 
 Given you have some project that does modify a filesystem and you need to integration test this on a real system. You can use Pennyworth to simplify the creation and management of your test environment:
 
 
-1. Checkout pennyworth
+**1. Checkout pennyworth**
 
 git co git@github.com:SUSE/pennyworth.git
 
