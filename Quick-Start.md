@@ -86,7 +86,7 @@ In our example it is sufficient to have a script called _create_a_file.sh_ with 
 ```
 rspec mytest.spec 
 .Write Hello World to file works flawlessly                            : 49.04209236
-  Boot machine 'sles12'                                               : 42.282133311
+  Boot machine 'mybox'                                               : 42.282133311
   Other                                                               : 6.7599590489999954
 
 
