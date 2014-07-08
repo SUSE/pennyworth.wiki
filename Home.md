@@ -58,40 +58,40 @@ Run it
 
 See the test fail
 
-> rspec simple.spec 
-> FWrite Hello World to file works flawlessly                            : 41.899055237
->   Boot machine 'sles12'                                               : 41.032015306
->   Other                                                               : 0.8670399310000008
+> rspec simple.spec<br>
+> FWrite Hello World to file works flawlessly                            : 41.899055237<br>
+>   Boot machine 'sles12'                                               : 41.032015306<br>
+>   Other                                                               : 0.8670399310000008<br>
 
 
-> Failures:
+> Failures:<br>
 
->   1) Write Hello World to file works flawlessly
->      Failure/Error: vm.inject_file("./create_a_file.sh", "/tmp")
->      ExecutionFailed:
->        Execution of "scp -o UserKnownHostsFile\=/dev/null -o StrictHostKeyChecking\=no ./create_a_file.sh root@192.168.122.71:/tmp" failed with status 1: Warning: Permanently added '192.168.122.71' (ECDSA) to the list of known h (...).
->      Standard output:
+>   1) Write Hello World to file works flawlessly<br>
+>      Failure/Error: vm.inject_file("./create_a_file.sh", "/tmp")<br>
+>      ExecutionFailed:<br>
+>        Execution of "scp -o UserKnownHostsFile\=/dev/null -o StrictHostKeyChecking\=no ./create_a_file.sh root@192.168.122.71:/tmp" failed with status 1: Warning: Permanently added '192.168.122.71' (ECDSA) to the list of known h (...).<br>
+>      Standard output:<br>
 >         
 >        
->      Error output:
->       Warning: Permanently added '192.168.122.71' (ECDSA) to the list of known hosts.
->      ./create_a_file.sh: No such file or directory
->    # /usr/src/alfred/pennyworth/lib/vm.rb:71:in `rescue in inject_file'
->    # /usr/src/alfred/pennyworth/lib/vm.rb:58:in `inject_file'
->    # ./simple.spec:10:in `block (2 levels) in <top (required)>'
->    # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:72:in `block (3 levels) in <top (required)>'
->    # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:29:in `call'
->    # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:29:in `block in measure'
->    # /usr/lib64/ruby/2.0.0/benchmark.rb:281:in `measure'
->    # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:28:in `measure'
->    # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:71:in `block (2 levels) in <top (required)>'
+>      Error output:<br>
+>       Warning: Permanently added '192.168.122.71' (ECDSA) to the list of known hosts.<br>
+>      ./create_a_file.sh: No such file or directory<br>
+>    # /usr/src/alfred/pennyworth/lib/vm.rb:71:in `rescue in inject_file'<br>
+>    # /usr/src/alfred/pennyworth/lib/vm.rb:58:in `inject_file'<br>
+>    # ./simple.spec:10:in `block (2 levels) in <top (required)>'<br>
+>    # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:72:in `block (3 levels) in <top (required)>'<br>
+>    # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:29:in `call'<br>
+>    # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:29:in `block in measure'<br>
+>    # /usr/lib64/ruby/2.0.0/benchmark.rb:281:in `measure'<br>
+>    # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:28:in `measure'<br>
+>    # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:71:in `block (2 levels) in <top (required)>'<br>
 
-> Finished in 48.13 seconds (files took 0.2221 seconds to load)
-> 1 example, 1 failure
+> Finished in 48.13 seconds (files took 0.2221 seconds to load)<br>
+> 1 example, 1 failure<br>
 
-> Failed examples:
+> Failed examples:<br>
 
-> rspec ./simple.spec:4 # Write Hello World to file works flawlessly
+> rspec ./simple.spec:4 # Write Hello World to file works flawlessly<br>
 
 ###Write code to make the test pass
 In our example it is sufficient to have a script called _create_a_file.sh_ with the following content:
