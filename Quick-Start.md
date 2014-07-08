@@ -15,7 +15,7 @@ The basic steps to get a basic box up and running are:
 ```bundle exec veewee kvm templates```
 
 **Create your own box definition based on a template**<br>
-```bundle exec veewee kvm define 'mybox' 'Debian-7.0-amd64-netboot'```
+```bundle exec veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'```
 
 **Edit the definition and adjust it to your needs**<br>
 You will find the definition file at _pennyworth/veewee/definitions/mybox_. For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
