@@ -28,22 +28,26 @@ Assuming you want to create some program that does create a file and writes some
         # Start the previously create vagrant box.
         vm = start_system(box: "sles12")
 
-        # Copy the file to be tested to /tmp inside the booted box and execute it.
+Copy the file to be tested to /tmp inside the booted box and execute it.
+
         vm.inject_file("./create_a_file.sh", "/tmp")
         vm.run_command("/tmp/create_a_file.sh", as: "vagrant")
 
-        # Retrieve the actual output from the file written by the tested file.
+Retrieve the actual output from the file written by the tested file.
+
         actual = vm.run_command(
           "cat /tmp/testfile",
           stdout: :capture,
           as: "vagrant"
         )
 
-        # Compare the expected value with what was actually written to file.
+Compare the expected value with what was actually written to file.
+
         expected = "Hello World\n"
         expect(actual).to eq(expected)
 
-        # Shutdown the vagrant box.
+Shutdown the vagrant box.
+
         vm.stop
       end
     end
@@ -51,8 +55,8 @@ Assuming you want to create some program that does create a file and writes some
 ##Write your functionality to make the test pass
 In our example it is sufficient to have a script called _create_a_file.sh_ with the following content:
 
-`#!/bin/sh 
-echo "Hello World" > /tmp/testfile`
+    #!/bin/sh 
+    echo "Hello World" > /tmp/testfile
 
 
 
