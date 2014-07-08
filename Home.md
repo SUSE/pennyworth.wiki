@@ -96,3 +96,13 @@ In our example it is sufficient to have a script called _create_a_file.sh_ with 
     echo "Hello World" > /tmp/testfile
 
 ###Rerun the test and watch it pass
+'''
+rspec mytest.spec 
+.Write Hello World to file works flawlessly                            : 49.04209236
+  Boot machine 'sles12'                                               : 42.282133311
+  Other                                                               : 6.7599590489999954
+
+
+Finished in 51.12 seconds (files took 0.21129 seconds to load)
+1 example, 0 failures
+'''
