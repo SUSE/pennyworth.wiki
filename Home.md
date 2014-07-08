@@ -4,4 +4,4 @@
 <br>
 Installation instructions and basic usage is described in the [Pennyworth README](https://github.com/SUSE/pennyworth/blob/master/README.md)
 <br>
-For a introduction on basic pennyworth functionality and test creation please visit the 
+For a introduction on basic pennyworth functionality and test creation please visit the [Quick Start](https://github.com/SUSE/pennyworth/wiki/Quick-Start)
