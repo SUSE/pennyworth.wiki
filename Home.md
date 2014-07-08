@@ -21,7 +21,7 @@ Assuming you want to create some program that does create a file and writes some
 **Test case**<br>
 
 
-**4. Write your functionality to make the test pass**
+##Write your functionality to make the test pass
 In our example it is sufficient to have a script called _create_a_file.sh_ with the following content:
 
 `#!/bin/sh 
