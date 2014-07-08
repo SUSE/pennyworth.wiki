@@ -1,3 +1,43 @@
+##How to setup a virtual test environment
+
+###Creat a veewee template
+You can build a vagrant box in different ways, for pennyworth however at the moment only veewee is supported as image build helper. <br>
+In order to build such an image, a veewee definition is required that instructs veewee on how the image is supposed to look like and what way the image is going to be installed.
+
+Fortunatly there is already a number of existing veewee definitions available as templates that you can customize according to your needs, a detailed explanation on how to get and modify them can be found in the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
+
+The basic steps to get a basic box up and running are:
+
+**Go to the veewee directory in pennyworth
+```cd pennyworth/veewee```
+
+**List definition templates**
+```bundle exec veewee kvm templates```
+
+**Create your own box definition based on a template**
+```bundle exec veewee kvm define 'mybox' 'Debian-7.0-amd64-netboot'```
+
+**Edit the definition and adjust it to your needs**
+You will find the definition file at _pennyworth/veewee/definitions/mybox_. For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
+
+**Let pennyworth know about your newly defined box**
+First you need to tell Pennyworth what it is supposed to build by adding your boxname to pennyworth/config/setup.yml. Under the section 'base images' write the name of your defined boxes that you want to be built:
+
+```
+...
+ base_images:
+   - mybox
+...
+```
+**Build your box through Pennyworth**
+
+
+
+
+
+
+ 
+
 ##How to use pennyworth with rspec
 Given you have some project that does modify a file and you need to integration test this on a real system. You can use Pennyworth to simplify the creation and management of your test environment.
 
