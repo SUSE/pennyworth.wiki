@@ -2,11 +2,11 @@
 
 ###Create a veewee template<br>
 You can build a vagrant box in different ways, for pennyworth however at the moment only veewee is supported as image build helper. <br>
-In order to build such an image, a veewee definition is required that instructs veewee on how the image is supposed to look like and what way the image is going to be installed.
+In order to build such an base image, a veewee definition is required that instructs veewee on how the image is supposed to look like and what way the image is going to be installed.
 
 Fortunatly there is already a number of existing veewee definitions available as templates that you can customize according to your needs, a detailed explanation on how to get and modify them can be found in the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
 
-The basic steps to get a basic box up and running are:
+The basic steps to get a vagrant base box up and running are:
 
 **Go to the veewee directory in pennyworth**<br>
 ```cd pennyworth/veewee```
@@ -15,12 +15,14 @@ The basic steps to get a basic box up and running are:
 ```bundle exec veewee kvm templates```
 
 **Create your own box definition based on a template**<br>
+e.g. for ubuntu:
 ```bundle exec veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'```
 
 **Edit the definition and adjust it to your needs**<br>
 You will find the definition file at<br> 
-_pennyworth/veewee/definitions/mybox_.<br>
-For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
+_pennyworth/veewee/definitions/mybox/_.<br>
+For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).<br>
+Beside the definition file there will be other installation method related files in the definition directory, they differ from os to os and also can be adjusted to your needs, like adding packages or creating a custom partitioning. Please use the corresponding documentation for the respective installation method for details on how to modify the installer settings.
 
 **Let pennyworth know about your newly defined box**<br>
 First you need to tell Pennyworth what it is supposed to build by adding your boxname to pennyworth/config/setup.yml. Under the section 'base images' write the name of your defined boxes that you want to be built:
@@ -32,16 +34,55 @@ First you need to tell Pennyworth what it is supposed to build by adding your bo
 ...
 ```
 **Build your box through Pennyworth**<br>
-Now you are ready to start the image build. Be aware that the exact installation process is depending on the template / operating system you choose. Usually for the Linux distributions the default automated installation method is choosen, meaning e.g. autoyast for suse installations. The required files for this are included in the<br> 
-_pennyworth/veewee/definition/mybox_ <br>
-directory and come with the definition template.<br>
+Now you are ready to start the image build. Be aware that the exact installation process is depending on the template / operating system you choose.<br> 
 Once the installation is running, you can watch its progress by connecting to the installer running in a vm with vncviewer. Depending on the number of already running kvm guests on your system the port might differ, if you only run the veewee box build you usually get access to it with<br>
 ```vncviewer :0```
 <br>
 Start the image build with<br>
 ```pennyworth build-base```
+This will produce output like
+```
+Creating base images...
 
-You can also watch the pennyworth log at /tmp/pennyworth.log at this time.
+--- mybox ---
+  Building base image...
+  Validating base image...
+  Exporting image as box for vagrant...
+```
+
+You can also watch the pennyworth log at /tmp/pennyworth.log at this time.<br>
+Be advised that many automated installers require the installation config file(s) to be provided via a webserver which is handled by veewee just fine, however you need to have port 80 opened between you local system and the virtual network card in the VM.
+
+
+**Import your local built image into Pennyworth**
+Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you now can import into Pennyworth:
+```./bin/pennyworth import-base --local```
+
+
+**Create a entry in the Vagrantfile for systems based on the box**
+
+Your just imported base box can now be used to create a test environment consisting of one or more VMs. They are defined in _pennyworth/vagrant/Vagrantfile_. For details on the syntax and keywords available please visit the [Vagrant documentation](http://docs.vagrantup.com/v2/vagrantfile/index.html).
+
+A simple entry for creating a test environment with one virtual machine can look like this:
+```
+Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
+  config.vm.define :ubuntu_vm do |ubuntu|
+    ubuntu.vm.box = "mybox"
+
+  ubuntu.vm.provider :libvirt do |domain|
+    domain.memory = 1024
+      domain.cpus = 1
+      domain.nested = false
+      domain.volume_cache = 'none'
+    end
+end
+```
+
+**Boot the image using paennyworth to make
+
+
+
+
 
 
 
