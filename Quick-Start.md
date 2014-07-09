@@ -1,10 +1,10 @@
 ##How to setup a virtual test environment
 
 ###Create a veewee template<br>
-You can build a vagrant box in different ways, for pennyworth however at the moment only veewee is supported as image build helper. <br>
-In order to build such an base image, a veewee definition is required that instructs veewee on how the image is supposed to look like and what way the image is going to be installed.
+You can build a vagrant box in different ways, for pennyworth however at the moment only veewee is supported as an image build helper. <br>
+In order to build such a base image a veewee definition is required that instructs veewee on how the image is supposed to look like and how it is going to be installed.
 
-Fortunatly there is already a number of existing veewee definitions available as templates that you can customize according to your needs, a detailed explanation on how to get and modify them can be found in the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
+Fortunately there is already a number of existing veewee definitions available as templates that you can customize according to your needs, a detailed explanation on how to get and modify them can be found in the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
 
 The basic steps to get a vagrant base box up and running are:
 
@@ -15,14 +15,14 @@ The basic steps to get a vagrant base box up and running are:
 ```$> bundle exec veewee kvm templates```
 
 **Create your own box definition based on a template**<br>
-e.g. for ubuntu:
+e.g. for ubuntu:  
 ```$> bundle exec veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'```
 
 **Edit the definition and adjust it to your needs**<br>
 You will find the definition file at<br> 
 _pennyworth/veewee/definitions/mybox/_.<br>
 For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).<br>
-Beside the definition file there will be other installation method related files in the definition directory, they differ from os to os and also can be adjusted to your needs, like adding packages or creating a custom partitioning. Please use the corresponding documentation for the respective installation method for details on how to modify the installer settings.
+Beside the definition file there will be other installation method related files in the definitions directory, they differ from os to os and also can be adjusted to your needs like adding packages or creating a custom partitioning. Please use the corresponding documentation for the respective installation method for details on how to modify the installer settings.
 
 **Let pennyworth know about your newly defined box**<br>
 First you need to tell Pennyworth what it is supposed to build by adding your boxname to pennyworth/config/setup.yml. Under the section 'base images' write the name of your defined boxes that you want to be built:
@@ -51,15 +51,16 @@ Creating base images...
 ```
 
 You can also watch the pennyworth log at /tmp/pennyworth.log at this time.<br>
-Be advised that many automated installers require the installation config file(s) to be provided via a webserver which is handled by veewee just fine, however you need to have port 80 opened between you local system and the virtual network card in the VM.
+Be advised that many automated installers require the installation config file(s) to be provided via a webserver which is handled by veewee just fine, however you need to have port 80 opened between your local system and the virtual network card in the VM.
 
 
 **Import your local built image into Pennyworth**
+
 Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you now can import into Pennyworth:
 ```$> pennyworth import-base --local```
 
 
-**Create a entry in the Vagrantfile for systems based on the box**
+**Create an entry in the Vagrantfile for systems based on the box**
 
 Your just imported base box can now be used to create a test environment consisting of one or more VMs. They are defined in _pennyworth/vagrant/Vagrantfile_. For details on the syntax and keywords available please visit the [Vagrant documentation](http://docs.vagrantup.com/v2/vagrantfile/index.html).
 
@@ -80,7 +81,8 @@ end
 ```
 
 **List all configs, boxes and VMs managed by Pennyworth**
-You can now check if everything is setup right with which will show you what pennyworth manages:
+
+You can now check if everything is setup right with ```$> pennyworth list``` which will show you what pennyworth manages:
 ```
 $> pennyworth list
 Vagrant box definitions managed by pennyworth:
@@ -96,20 +98,20 @@ Availabe VMs:
   ubuntu_vm
 ```
 
-**Boot the image using Pennyworth to verify all works as expected**
+**Boot the image using Pennyworth to verify everything works as expected**
 
-Now everything is in place an you can do the final check if the test VM works by simply booting it up with pennyworth:
+Now everything is in place and you can do the final check if the test VM works by simply booting it up with pennyworth:
 
 ```$> pennyworth up ubuntu_vm```
 
-This will start your VM and you can wither login via ssh or access its desktop again via vncviewer. Once this is working, you can use your setup to create integration tests with rspec that can be executed inside your VM(s).
+This will start your VM and you can either login via ssh or access its desktop again via vncviewer. Once this is working, you can use your setup to create integration tests with rspec that can be executed inside your VM(s).
 
 
 ##How to use pennyworth with rspec
 Given you have some project that does modify a file and you need to integration test this on a real system. You can use Pennyworth to simplify the creation and management of your test environment.
 
 ###Write a rspec integration test using pennyworth to run inside a vagrant box
-Assuming you want to create some program that does create a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file it wrote inside the vm is compared to the expected content.
+Assuming you want to create some program that creates a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file it wrote inside the vm is compared to the expected content.
 
 **Test case**<br>
 
