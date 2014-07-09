@@ -9,14 +9,14 @@ Fortunatly there is already a number of existing veewee definitions available as
 The basic steps to get a vagrant base box up and running are:
 
 **Go to the veewee directory in pennyworth**<br>
-```cd pennyworth/veewee```
+```$> cd pennyworth/veewee```
 
 **List definition templates**<br>
-```bundle exec veewee kvm templates```
+```$> bundle exec veewee kvm templates```
 
 **Create your own box definition based on a template**<br>
 e.g. for ubuntu:
-```bundle exec veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'```
+```$> bundle exec veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'```
 
 **Edit the definition and adjust it to your needs**<br>
 You will find the definition file at<br> 
@@ -39,7 +39,7 @@ Once the installation is running, you can watch its progress by connecting to th
 ```vncviewer :0```
 <br>
 Start the image build with<br>
-```pennyworth build-base```
+```$> pennyworth build-base```
 This will produce output like
 ```
 Creating base images...
@@ -56,7 +56,7 @@ Be advised that many automated installers require the installation config file(s
 
 **Import your local built image into Pennyworth**
 Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you now can import into Pennyworth:
-```./bin/pennyworth import-base --local```
+```$> pennyworth import-base --local```
 
 
 **Create a entry in the Vagrantfile for systems based on the box**
@@ -75,21 +75,35 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
       domain.nested = false
       domain.volume_cache = 'none'
     end
+  end
 end
 ```
 
-**Boot the image using paennyworth to make
+**List all configs, boxes and VMs managed by Pennyworth**
+You can now check if everything is setup right with which will show you what pennyworth manages:
+```
+$> pennyworth list
+Vagrant box definitions managed by pennyworth:
+  mybox
 
+Downloaded distribution ISOs:
+  ubuntu-13.10-server-amd64.iso
 
+Available Vagrant boxes:
+  mybox                      (libvirt)
 
+Availabe VMs:
+  ubuntu_vm
+```
 
+**Boot the image using Pennyworth to verify all works as expected**
 
+Now everything is in place an you can do the final check if the test VM works by simply booting it up with pennyworth:
 
+```$> pennyworth up ubuntu_vm```
 
+This will start your VM and you can wither login via ssh or access its desktop again via vncviewer. Once this is working, you can use your setup to create integration tests with rspec that can be executed inside your VM(s).
 
-
-
- 
 
 ##How to use pennyworth with rspec
 Given you have some project that does modify a file and you need to integration test this on a real system. You can use Pennyworth to simplify the creation and management of your test environment.
