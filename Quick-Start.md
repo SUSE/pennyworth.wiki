@@ -119,8 +119,8 @@ Assuming you want to create some program that does create a file and writes some
     describe "Write Hello World to file" do
       it "works flawlessly" do
 
-        # Start the previously create vagrant box, here called mybox. You can see all your existing boxes using _pennyworth list_ on the command line.
-        vm = start_system(box: "mybox")
+        # Start the previously create vagrant VM - ubuntu_vm. You can see all your existing boxes using _pennyworth list_ on the command line.
+        vm = start_system(box: "ubuntu_vm")
 
         # Copy the file to be tested to /tmp inside the booted box and execute it.
         vm.inject_file("./create_a_file.sh", "/tmp")
@@ -149,7 +149,7 @@ Save the code to mytest.rb.
 ```
 rspec mytest.spec 
 FWrite Hello World to file works flawlessly                            : 41.822297319
-  Boot machine 'mybox'                                               : 40.943038626
+  Boot machine 'ubuntu_vm'                                               : 40.943038626
   Other                                                               : 0.879258692999997
 
 
@@ -193,7 +193,7 @@ In our example it is sufficient to have a script called _create_a_file.sh_ with 
 ```
 rspec mytest.spec 
 .Write Hello World to file works flawlessly                            : 49.04209236
-  Boot machine 'mybox'                                               : 42.282133311
+  Boot machine 'ubuntu_vm'                                               : 42.282133311
   Other                                                               : 6.7599590489999954
 
 
