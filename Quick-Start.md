@@ -58,7 +58,7 @@ Be advised that many automated installers require installation config file(s) to
 **Import your locally built image into Pennyworth**
 
 Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you can now import into Pennyworth:
-```$> pennyworth import-base --local```
+```$> pennyworth import-base --local --veewee-dir=pennyworth/veewee```
 
 
 **Create an entry in the Vagrantfile for systems based on the box**
