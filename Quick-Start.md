@@ -1,10 +1,10 @@
 ##How to setup a virtual test environment
 
 ###Create a veewee template<br>
-You can build a vagrant box in different ways, for pennyworth however at the moment only veewee is supported as an image build helper. <br>
-In order to build such a base image a veewee definition is required that instructs veewee on how the image is supposed to look like and how it is going to be installed.
+You can build vagrant boxes in different ways, for pennyworth however at the moment only veewee is supported as an image build helper. <br>
+In order to build a base image a veewee definition that instructs veewee on how the image is supposed to look like and how it is going to be installed, is required. 
 
-Fortunately there is already a number of existing veewee definitions available as templates that you can customize according to your needs, a detailed explanation on how to get and modify them can be found in the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
+Fortunately there are already a number of existing veewee definitions available as templates which you can customize according to your needs. A detailed explanation on how to get and modify them can be found in the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
 
 The basic steps to get a vagrant base box up and running are:
 
@@ -22,10 +22,10 @@ e.g. for ubuntu:
 You will find the definition file at<br> 
 _pennyworth/veewee/definitions/mybox/_.<br>
 For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).<br>
-Beside the definition file there will be other installation method related files in the definitions directory, they differ from os to os and also can be adjusted to your needs like adding packages or creating a custom partitioning. Please use the corresponding documentation for the respective installation method for details on how to modify the installer settings.
+In addition to the definition file there will be other installation method related files in the definitions directory. They differ between operating systems and can also be adjusted to your needs like adding packages or creating a custom partitioning. Please use the corresponding documentation for the respective installation method for details on how to modify the installer settings.
 
 **Let pennyworth know about your newly defined box**<br>
-First you need to tell Pennyworth what it is supposed to build by adding your boxname to pennyworth/config/setup.yml. Under the section 'base images' write the name of your defined boxes that you want to be built:
+First you need to tell Pennyworth what it is supposed to build by adding your boxname to pennyworth/config/setup.yml. Under the section 'base images' write the name of your defined boxes that you want to built:
 
 ```
 ...
@@ -34,12 +34,13 @@ First you need to tell Pennyworth what it is supposed to build by adding your bo
 ...
 ```
 **Build your box through Pennyworth**<br>
-Now you are ready to start the image build. Be aware that the exact installation process is depending on the template / operating system you choose.<br> 
-Once the installation is running, you can watch its progress by connecting to the installer running in a vm with vncviewer. Depending on the number of already running kvm guests on your system the port might differ, if you only run the veewee box build you usually get access to it with<br>
+Now you are ready to start the image build. Be aware that the exact installation process is dependent on the template / operating system you choose.<br> 
+Once the installation is running, you can monitor its progress by connecting to the installer with vncviewer. Depending on the number of already running kvm guests on your system the port might differ. If you only run the veewee box build you usually get access to it with<br>
 ```vncviewer :0```
 <br>
 Start the image build with<br>
-```$> pennyworth build-base```
+```$> pennyworth build-base --veewee-dir=pennyworth/veewee```
+
 This will produce output like
 ```
 Creating base images...
@@ -51,12 +52,12 @@ Creating base images...
 ```
 
 You can also watch the pennyworth log at /tmp/pennyworth.log at this time.<br>
-Be advised that many automated installers require the installation config file(s) to be provided via a webserver which is handled by veewee just fine, however you need to have port 80 opened between your local system and the virtual network card in the VM.
+Be advised that many automated installers require installation config file(s) to be provided via a webserver. This is handled by veewee just fine, as long as you have port 80 opened between your local system and the virtual network card in the VM.
 
 
-**Import your local built image into Pennyworth**
+**Import your locally built image into Pennyworth**
 
-Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you now can import into Pennyworth:
+Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you can now import into Pennyworth:
 ```$> pennyworth import-base --local```
 
 
@@ -64,7 +65,7 @@ Once the build succeeded you will have a base box image at _pennyworth/veewee/my
 
 Your just imported base box can now be used to create a test environment consisting of one or more VMs. They are defined in _pennyworth/vagrant/Vagrantfile_. For details on the syntax and keywords available please visit the [Vagrant documentation](http://docs.vagrantup.com/v2/vagrantfile/index.html).
 
-A simple entry for creating a test environment with one virtual machine can look like this:
+A simple entry for creating a test environment with one virtual machine could look like this:
 ```
 Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
   config.vm.define :ubuntu_vm do |ubuntu|
@@ -82,7 +83,7 @@ end
 
 **List all configs, boxes and VMs managed by Pennyworth**
 
-You can now check if everything is setup right with ```$> pennyworth list``` which will show you what pennyworth manages:
+You can now check if everything is setup correctly with ```$> pennyworth list```, which will show you everything pennyworth manages:
 ```
 $> pennyworth list
 Vagrant box definitions managed by pennyworth:
@@ -100,18 +101,18 @@ Availabe VMs:
 
 **Boot the image using Pennyworth to verify everything works as expected**
 
-Now everything is in place and you can do the final check if the test VM works by simply booting it up with pennyworth:
+Now everything should be in place and you can do a final check to see if the test VM works by simply booting it up with pennyworth:
 
 ```$> pennyworth up ubuntu_vm```
 
-This will start your VM and you can either login via ssh or access its desktop again via vncviewer. Once this is working, you can use your setup to create integration tests with rspec that can be executed inside your VM(s).
+This will start your VM and on which you can either login via ssh or access its desktop via vncviewer. Once this is working, you can use your setup to create integration tests with rspec that can be executed inside your VM(s).
 
 
 ##How to use pennyworth with rspec
-Given you have some project that does modify a file and you need to integration test this on a real system. You can use Pennyworth to simplify the creation and management of your test environment.
+Given that you have some project which modifies a file and you need to integration test this on a real system, you can use Pennyworth to simplify the creation and management of your test environment.
 
 ###Write a rspec integration test using pennyworth to run inside a vagrant box
-Assuming you want to create some program that creates a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file it wrote inside the vm is compared to the expected content.
+Assuming you want to create a program that creates a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file inside the vm is compared to the expected content.
 
 **Test case**<br>
 
@@ -150,7 +151,7 @@ Save the code to mytest.rb.
 
 ```
 rspec mytest.spec 
-FWrite Hello World to file works flawlessly                            : 41.822297319
+Write Hello World to file works flawlessly                            : 41.822297319
   Boot machine 'ubuntu_vm'                                               : 40.943038626
   Other                                                               : 0.879258692999997
 
@@ -167,15 +168,15 @@ Failures:
        Error output:
         Warning: Permanently added '192.168.122.155' (ECDSA) to the list of known hosts.
        ./create_a_file.sh: No such file or directory
-     # /usr/src/alfred/pennyworth/lib/vm.rb:71:in `rescue in inject_file'
-     # /usr/src/alfred/pennyworth/lib/vm.rb:58:in `inject_file'
+     # /usr/src/foo/pennyworth/lib/vm.rb:71:in `rescue in inject_file'
+     # /usr/src/foo/pennyworth/lib/vm.rb:58:in `inject_file'
      # ./mytest.spec:10:in `block (2 levels) in <top (required)>'
-     # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:72:in `block (3 levels) in <top (required)>'
-     # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:29:in `call'
-     # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:29:in `block in measure'
+     # /usr/src/foo/pennyworth/lib/spec_profiler.rb:72:in `block (3 levels) in <top (required)>'
+     # /usr/src/foo/pennyworth/lib/spec_profiler.rb:29:in `call'
+     # /usr/src/foo/pennyworth/lib/spec_profiler.rb:29:in `block in measure'
      # /usr/lib64/ruby/2.0.0/benchmark.rb:281:in `measure'
-     # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:28:in `measure'
-     # /usr/src/alfred/pennyworth/lib/spec_profiler.rb:71:in `block (2 levels) in <top (required)>'
+     # /usr/src/foo/pennyworth/lib/spec_profiler.rb:28:in `measure'
+     # /usr/src/foo/pennyworth/lib/spec_profiler.rb:71:in `block (2 levels) in <top (required)>'
 
 Finished in 48.04 seconds (files took 0.21369 seconds to load)
 1 example, 1 failure
@@ -186,7 +187,7 @@ rspec ./mytest.spec:4 # Write Hello World to file works flawlessly
 ```
 
 ###Write code to make the test pass
-In our example it is sufficient to have a script called _create_a_file.sh_ with the following content:
+In our example it's sufficient to have a script called _create_a_file.sh_ with the following content:
 
     #!/bin/sh 
     echo "Hello World" > /tmp/testfile
