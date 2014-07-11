@@ -114,8 +114,9 @@ Given that you have some project which modifies a file and you need to integrati
 ###Write a rspec integration test using pennyworth to run inside a vagrant box
 Assuming you want to create a program that creates a file and writes something to it. You now first create an rspec test case that will take your (yet to be created) program, copy it into a defined vagrant box and execute it there. After that the content of the file inside the vm is compared to the expected content.
 
-**Test case**<br>
+**Test case**
 
+```ruby
     # Require the spec.rb from pennyworth. Adjust the path to where you checked out pennyworth from git.
     require_relative "../pennyworth/lib/spec"
     
@@ -144,6 +145,7 @@ Assuming you want to create a program that creates a file and writes something t
         vm.stop
       end
     end
+```
 
 Save the code to mytest.rb.
 
