@@ -61,7 +61,7 @@ This means that the image configured as a disk for a libvirt domain is missing.
 
 ```
 Bringing machine 'master' up with 'libvirt' provider...
-/suse/chuller/.vagrant.d/gems/gems/fog-1.10.0/lib/fog/libvirt/requests/compute/list_domains.rb:9:in
+/home/tux/.vagrant.d/gems/gems/fog-1.10.0/lib/fog/libvirt/requests/compute/list_domains.rb:9:in
 `lookup_domain_by_uuid': Call to virDomainLookupByUUID failed: Domain not found:
 no domain with matching uuid 'a2e94afb-d0f0-4742-9596-16027d027f2b'
 (Libvirt::RetrieveError)
