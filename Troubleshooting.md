@@ -1,0 +1,122 @@
+When setting up and using Pennyworth you may encounter an error message. Here
+are some common ones with explanations and resolutions.
+
+## Missing Backing File
+
+### Message
+
+```
+Call to virDomainCreateWithFlags failed: invalid argument: Backing file
+'/var/lib/libvirt/images/base_opensuse13.1_kvm_vagrant_box_image.img' of image
+'/var/lib/libvirt/images/vagrant_1391007286.img' is missing.
+```
+
+### Explanation
+
+This means that Vagrant tried to start a system which has
+`/var/lib/libvirt/images/vagrant_1391007286.img` set as its disk device and
+`/var/lib/libvirt/image/base_opensuse13.1_kvm_vagrant_box_image.img` set as its
+backing file in its libvirt config. This backing file is gone.
+
+### Fix
+
+  1. Remove the image using the image without backing image. For example:
+
+         vol-delete /var/lib/libvirt/images/vagrant_1391007286.img
+
+  2. Undefine the libvirt domain you removed the image from. For example:
+
+         virsh -c qemu:///system undefine vagrant_1391007286
+
+  3. Remove the domain ID from Vagrant. For example:
+
+         rm -rf my-definitions/vagrant/.vagrant/machines/master/
+
+## Missing Image
+
+### Message
+
+```
+Call to virDomainCreateWithFlags failed: Failed to open file
+'/var/lib/libvirt/images/vagrant_1391007286.img': No such file or directory
+```
+
+### Explanation
+
+This means that the image configured as a disk for a libvirt domain is missing.
+
+### Fix
+
+  1. Undefine the libvirt domain that was using it. For example:
+
+         virsh -c qemu:///system undefine vagrant_1391007286
+
+  2. Remove the domain ID from Vagrant. For example:
+
+         rm -rf machinery/pennyworth/vagrant/.vagrant/machines/master/
+
+## Missing Domain
+
+### Message
+
+```
+Bringing machine 'master' up with 'libvirt' provider...
+/suse/chuller/.vagrant.d/gems/gems/fog-1.10.0/lib/fog/libvirt/requests/compute/list_domains.rb:9:in
+`lookup_domain_by_uuid': Call to virDomainLookupByUUID failed: Domain not found:
+no domain with matching uuid 'a2e94afb-d0f0-4742-9596-16027d027f2b'
+(Libvirt::RetrieveError)
+```
+
+### Explanation
+
+This means that the domain that Vagrant is trying to use has been undefined in
+libvirt (it is gone).
+
+### Fix
+
+Remove the domain ID from Vagrant. For example:
+
+    rm -rf my-definitions/vagrant/.vagrant/machines/master/
+
+## Missing Monitor Socket
+
+### Message
+
+```
+Call to virDomainCreateWithFlags failed: monitor socket did not show up: No such
+file or directory
+```
+
+### Explanation
+
+This error can have several causes and basically appears due to the monitor
+socket not being available. From looking at the guest logs there is no
+indication about any problem on the guest side, however the sporadic appearance
+of this issues suggests that it could be a [timing
+issue](https://bugzilla.redhat.com/show_bug.cgi?id=987088) that manifest itself
+in situations of high system load.
+
+### Fix
+
+Rerun the `pennyworth up <system>` command.
+
+## VirtualBox Provider Used
+
+### Message
+
+```
+Vagrant could not detect VirtualBox! Make sure VirtualBox is properly installed.
+Vagrant uses the `VBoxManage` binary that ships with VirtualBox, and requires
+this to be available on the PATH. If VirtualBox is installed, please find the
+`VBoxManage` binary and add it to the PATH environmental variable.
+```
+
+### Explanation
+
+This is caused by Vagrant using VirtualBox as a default provider in a context
+where no libvirt info (e.g. from an existing box) is available.
+
+### Fix
+
+Run `export VAGRANT_DEFAULT_PROVIDER=libvirt` before using Pennyworth or
+Vagrant.
