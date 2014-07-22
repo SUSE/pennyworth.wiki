@@ -64,4 +64,4 @@ end
 * The libvirt domain id gets stored at `machinery/pennyworth/vagrant/.vagrant/machines/<system>/libvirt/id` E.g. `machinery/pennyworth/vagrant/.vagrant/machines/master/libvirt/id`
 
 Here a picture of how the domain and its images are setup:
-![Vagrant system disk layout](images/vagrant_system_disk_layout.png)
+![Vagrant system disk layout](images/vagrant-system-disk-layout.png)
