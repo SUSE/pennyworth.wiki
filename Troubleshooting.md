@@ -7,6 +7,7 @@ are some common ones with explanations and resolutions:
 * [Missing Monitor Socket](#missing-monitor-socket)
 * [Virtualbox Provider Used](#virtualbox-provider-used)
 * [Permission Denied](#permission-denied)
+* [Unpackaging Failure](#unpackaging-failure)
 
 
 ## Missing Backing File
@@ -146,3 +147,30 @@ This is usually caused by wrong permissions of the `/var/lib/libvirt/images` dir
 ### Fix
 
 Check `/etc/libvirt/qemu.conf` to see which user is used to run qemu processes. Then either change the user in the file or change the ownership of `/var/lib/libvirt/images` to allow the user access.
+
+
+## Unpackaging Failure
+
+### Message
+
+```
+The box failed to unpackage properly. Please verify that the file you're
+trying to add is not corrupted and try again. output from
+attempting to unpackage (if any):
+x ./
+x ./Vagrantfile
+x ./box.img: Write failed
+x ./metadata.json
+bsdtar: Error exit delayed from previous errors.
+```
+
+### Explanation
+
+This is could be caused by a full hard disk, a corrupted box or a problem with remote directories.
+
+### Fix
+
+Depending on the cause of the problem:
+- Clear up some space on your hard disk
+- [Recreate the box you were trying to import](https://github.com/SUSE/pennyworth/wiki/Quick-Start#how-to-create-vargrant-boxes)
+- Move your vagrant directory from remote to local disk by setting the environment variable `$VAGRANT_HOME` 
