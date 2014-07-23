@@ -1,4 +1,4 @@
-##How to setup a virtual test environment
+# How to create vagrant boxes
 
 ###Create a veewee template
 
@@ -10,10 +10,12 @@ Fortunately there are already a number of existing veewee definitions available 
 
 The basic steps to get a vagrant base box up and running are:
 
-**Go to the veewee directory in pennyworth**
+**Go to the pennyworth directory and create a veewee directory**
 
 ```bash
-$> cd pennyworth/veewee
+$> cd pennyworth/
+$> mkdir veewee
+$> cd veewee/
 ```
 
 **List definition templates**
@@ -22,9 +24,11 @@ $> cd pennyworth/veewee
 $> bundle exec veewee kvm templates
 ```
 
+You should see a list of available templates.
+
 **Create your own box definition based on a template**
 
-e.g. for ubuntu:  
+e.g. for Ubuntu:  
 
 ```bash
 $> bundle exec veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'
@@ -34,12 +38,12 @@ $> bundle exec veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'
 
 You will find the definition file at<br> 
 _pennyworth/veewee/definitions/mybox/_.<br>
-For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).<br>
+For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/customize.md).<br>
 In addition to the definition file there will be other installation method related files in the definitions directory. They differ between operating systems and can also be adjusted to your needs like adding packages or creating a custom partitioning. Please use the corresponding documentation for the respective installation method for details on how to modify the installer settings.
 
 **Let pennyworth know about your newly defined box**
 
-First you need to tell Pennyworth what it is supposed to build by adding your boxname to pennyworth/config/setup.yml. Under the section 'base images' write the name of your defined boxes that you want to built:
+Now you need to tell Pennyworth what it is supposed to build by adding your boxname to pennyworth/config/setup.yml. Under the section 'base images' write the name of your defined boxes that you want to built:
 
 ```
 ...
@@ -59,7 +63,7 @@ Once the installation is running, you can monitor its progress by connecting to 
 Start the image build with
 
 ```bash
-$> pennyworth build-base --veewee-dir=pennyworth/veewee
+$> pennyworth build-base --definitions-dir=pennyworth/
 ```
 
 This will produce output like
@@ -81,7 +85,7 @@ Be advised that many automated installers require installation config file(s) to
 Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you can now import into Pennyworth:
 
 ```bash
-$> pennyworth import-base --local --veewee-dir=pennyworth/veewee
+$> pennyworth import-base --local --definitions-dir=pennyworth/
 ```
 
 
@@ -131,8 +135,9 @@ Now everything should be in place and you can do a final check to see if the tes
 $> pennyworth up ubuntu_vm
 ```
 
-This will start your VM and on which you can either login via ssh or access its desktop via vncviewer. Once this is working, you can use your setup to create integration tests with rspec that can be executed inside your VM(s).
+This will start your VM and on which you can either login via ssh or access its desktop via vncviewer. Once this is working, you can use your setup to create integration tests with rspec that can be executed inside your VM(s). If you experience issues while trying to create a box please visit our [Troubleshooting page](https://github.com/SUSE/pennyworth/wiki/Troubleshooting).
 
+# How to setup a virtual test environment
 
 ## How to use pennyworth with rspec
 
