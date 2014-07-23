@@ -1,5 +1,13 @@
 When setting up and using Pennyworth you may encounter an error message. Here
-are some common ones with explanations and resolutions.
+are some common ones with explanations and resolutions:
+
+* [Missing Backing File](#missing-backing-file)
+* [Missing Image](#missing-image)
+* [Missing Domain](#missing-domain)
+* [Missing Monitor Socket](#missing-monitor-socket)
+* [Virtualbox Provider Used](#virtualbox-provider-used)
+* [Permission Denied](#permission-denied)
+
 
 ## Missing Backing File
 
@@ -120,3 +128,21 @@ where no libvirt info (e.g. from an existing box) is available.
 
 Run `export VAGRANT_DEFAULT_PROVIDER=libvirt` before using Pennyworth or
 Vagrant.
+
+## Permission Denied
+
+### Message
+
+```
+/usr/lib64/ruby/gems/2.0.0/gems/fog-1.23.0/lib/fog/libvirt/requests/compute/vm_action.rb:7:in `create': Call to virDomainCreateWithFlags failed: internal error: process exited while connecting to monitor: char device redirected to /dev/pts/6 (label charserial0) (Libvirt::Error)
+qemu-system-x86_64: -drive file=/var/lib/libvirt/images/mybox.qcow2,if=none,id=drive-virtio-disk0,format=qcow2: could not open disk image /var/lib/libvirt/images/mybox.qcow2: Permission denied
+
+```
+
+### Explanation
+
+This is usually caused by wrong permissions of the `/var/lib/libvirt/images` directory or qemu being executed by a user without permissions to this directory.
+
+### Fix
+
+Check `/etc/libvirt/qemu.conf` to see which user is used to run qemu processes. Then either change the user in the file or change the ownership of `/var/lib/libvirt/images` to allow the user access.
