@@ -1,5 +1,4 @@
-
-
+This page provides a basic FAQ about what happens in the background when Pennyworth is executed.
 * [pennyworth build-base](#pennyworth-build-base)
   - [Where is the `<image definition>`?](#where-is-the-image-definition)
   - [It downloads an .iso image - where does that get stored?](#it-downloads-an-iso-image---where-does-that-get-stored)
