@@ -10,18 +10,16 @@ Fortunately there are already a number of existing veewee definitions available 
 
 The basic steps to get a vagrant base box up and running are:
 
-**Go to the pennyworth directory and create a veewee directory**
+**Go to the Pennyworth veewee directory**
 
 ```bash
-$> cd pennyworth/
-$> mkdir veewee
-$> cd veewee/
+$> cd ~/.pennyworth/veewee/
 ```
 
 **List definition templates**
 
 ```bash
-$> bundle exec veewee kvm templates
+$> veewee kvm templates
 ```
 
 You should see a list of available templates.
@@ -31,13 +29,13 @@ You should see a list of available templates.
 e.g. for Ubuntu:  
 
 ```bash
-$> bundle exec veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'
+$> veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'
 ```
 
 **Edit the definition and adjust it to your needs**
 
 You will find the definition file at<br> 
-_pennyworth/veewee/definitions/mybox/_.<br>
+_~/.pennyworth/veewee/definitions/mybox/_.<br>
 For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/customize.md).<br>
 In addition to the definition file there will be other installation method related files in the definitions directory. They differ between operating systems and can also be adjusted to your needs like adding packages or creating a custom partitioning. Please use the corresponding documentation for the respective installation method for details on how to modify the installer settings.
 
@@ -63,7 +61,7 @@ Once the installation is running, you can monitor its progress by connecting to 
 Start the image build with
 
 ```bash
-$> pennyworth build-base --definitions-dir=pennyworth/
+$> pennyworth build-base
 ```
 
 This will produce output like
@@ -85,13 +83,13 @@ Be advised that many automated installers require installation config file(s) to
 Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you can now import into Pennyworth:
 
 ```bash
-$> pennyworth import-base --local --definitions-dir=pennyworth/
+$> pennyworth import-base --local
 ```
 
 
 **Create an entry in the Vagrantfile for systems based on the box**
 
-Your just imported base box can now be used to create a test environment consisting of one or more VMs. They are defined in _pennyworth/vagrant/Vagrantfile_. For details on the syntax and keywords available please visit the [Vagrant documentation](http://docs.vagrantup.com/v2/vagrantfile/index.html).
+Your just imported base box can now be used to create a test environment consisting of one or more VMs. They are defined in _~/.pennyworth/vagrant/Vagrantfile_. For details on the syntax and keywords available please visit the [Vagrant documentation](http://docs.vagrantup.com/v2/vagrantfile/index.html).
 
 A simple entry for creating a test environment with one virtual machine could look like this:
 ```
