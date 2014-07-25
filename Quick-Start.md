@@ -10,9 +10,10 @@ Fortunately there are already a number of existing veewee definitions available 
 
 The basic steps to get a vagrant base box up and running are:
 
-**Go to the Pennyworth veewee directory**
+**Create the Pennyworth veewee directory**
 
 ```bash
+$> mkdir ~/.pennyworth/veewee
 $> cd ~/.pennyworth/veewee/
 ```
 
