@@ -30,7 +30,7 @@ You should see a list of available templates.
 e.g. for Ubuntu:  
 
 ```bash
-$> veewee kvm define 'mybox' 'ubuntu-13.10-server-amd64'
+$> veewee kvm define 'mybox' 'openSUSE-12.3-x86_64-NET_EN'
 ```
 
 **Edit the definition and adjust it to your needs**
@@ -39,17 +39,6 @@ You will find the definition file at<br>
 _~/.pennyworth/veewee/definitions/mybox/_.<br>
 For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/customize.md).<br>
 In addition to the definition file there will be other installation method related files in the definitions directory. They differ between operating systems and can also be adjusted to your needs like adding packages or creating a custom partitioning. Please use the corresponding documentation for the respective installation method for details on how to modify the installer settings.
-
-**Let pennyworth know about your newly defined box**
-
-Now you need to tell Pennyworth what it is supposed to build by adding your boxname to pennyworth/config/setup.yml. Under the section 'base images' write the name of your defined boxes that you want to built:
-
-```
-...
- base_images:
-   - mybox
-...
-```
 
 **Build your box through Pennyworth**
 
@@ -95,10 +84,10 @@ Your just imported base box can now be used to create a test environment consist
 A simple entry for creating a test environment with one virtual machine could look like this:
 ```
 Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
-  config.vm.define :ubuntu_vm do |ubuntu|
-    ubuntu.vm.box = "mybox"
+  config.vm.define :opensuse_vm do |opensuse|
+    opensuse.vm.box = "mybox"
 
-  ubuntu.vm.provider :libvirt do |domain|
+  opensuse.vm.provider :libvirt do |domain|
     domain.memory = 1024
       domain.cpus = 1
       domain.nested = false
