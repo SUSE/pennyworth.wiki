@@ -221,8 +221,8 @@ echo "Hello World" > /tmp/testfile
 ```
 rspec mytest.spec 
 .Write Hello World to file works flawlessly                            : 49.04209236
-  Boot machine 'opensuse_vm'                                            : 42.282133311
-  Other                                                               : 6.7599590489999954
+  Boot machine 'opensuse_vm'                                           : 42.282133311
+  Other                                                                : 6.7599590489999954
 
 
 Finished in 51.12 seconds (files took 0.21129 seconds to load)
