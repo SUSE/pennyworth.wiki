@@ -35,8 +35,7 @@ $> veewee kvm define 'mybox' 'openSUSE-12.3-x86_64-NET_EN'
 
 **Edit the definition and adjust it to your needs**
 
-You will find the definition file at _~/.pennyworth/veewee/definitions/mybox/_. <br>
-For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/customize.md).<br>
+You will find the definition file at _~/.pennyworth/veewee/definitions/mybox/_. For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/customize.md).<br>
 In addition to the definition file there will be other installation method related files in the definitions directory. They differ between operating systems and can also be adjusted to your needs like adding packages or creating a custom partitioning. Please use the corresponding documentation for the respective installation method for details on how to modify the installer settings.
 
 **Build your box through Pennyworth**
