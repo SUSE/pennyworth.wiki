@@ -104,13 +104,13 @@ Vagrant box definitions managed by pennyworth:
   mybox
 
 Downloaded distribution ISOs:
-  ubuntu-13.10-server-amd64.iso
+  openSUSE-12.3-86_64.iso
 
 Available Vagrant boxes:
   mybox                      (libvirt)
 
 Availabe VMs:
-  ubuntu_vm
+  opensuse_vm
 ```
 
 **Boot the image using Pennyworth to verify everything works as expected**
