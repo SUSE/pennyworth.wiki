@@ -27,7 +27,7 @@ You should see a list of available templates.
 
 **Create your own box definition based on a template**
 
-e.g. for Ubuntu:  
+e.g. for openSUSE:  
 
 ```bash
 $> veewee kvm define 'mybox' 'openSUSE-12.3-x86_64-NET_EN'
@@ -118,7 +118,7 @@ Availabe VMs:
 Now everything should be in place and you can do a final check to see if the test VM works by simply booting it up with pennyworth:
 
 ```bash
-$> pennyworth up ubuntu_vm
+$> pennyworth up opensuse_vm
 ```
 
 This will start your VM and on which you can either login via ssh or access its desktop via vncviewer. Once this is working, you can use your setup to create integration tests with rspec that can be executed inside your VM(s). If you experience issues while trying to create a box please visit our [Troubleshooting page](https://github.com/SUSE/pennyworth/wiki/Troubleshooting).
