@@ -71,7 +71,7 @@ Be advised that many automated installers require installation config file(s) to
 Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you can now import into Pennyworth:
 
 ```bash
-$> pennyworth import-base --local
+$> pennyworth import-base --local --definitions-dir=~/.pennyworth
 ```
 
 
