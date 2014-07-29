@@ -13,7 +13,7 @@ The basic steps to get a vagrant base box up and running are:
 **Create the Pennyworth veewee directory**
 
 ```bash
-$> mkdir ~/.pennyworth/veewee
+$> mkdir -p ~/.pennyworth/veewee
 $> cd ~/.pennyworth/veewee/
 ```
 
