@@ -64,16 +64,10 @@ Creating base images...
 
 You can also watch the pennyworth log at /tmp/pennyworth.log at this time.<br>
 Be advised that many automated installers require installation config file(s) to be provided via a webserver. This is handled by veewee just fine, as long as you have port 8888 opened between your local system and the virtual network card in the VM.
-For OpenSUSE you can open this port using the YaST2 Firewall module or by editing /etc/sysconfig/SuSEfirewall2 and change the line 
-```
-FW_SERVICES_EXT_TCP="" to
-FW_SERVICES_EXT_TCP="8888"
-```
-Alternatively you can also open that port for the network interface of the guest using iptables: 
+You can open that port for the network interface of the guest using iptables: 
 ```
 iptables -I INPUT -p tcp --dport 8888 -j ACCEPT -i <virtual interface of guest>
 ```
-
 
 
 
