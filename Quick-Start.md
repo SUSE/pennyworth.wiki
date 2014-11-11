@@ -76,7 +76,7 @@ iptables -I INPUT -p tcp --dport 8888 -j ACCEPT -i <virtual interface of guest>
 Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you can now import into Pennyworth:
 
 ```bash
-$> pennyworth import-base --local --definitions-dir=~/.pennyworth
+$> pennyworth import-base --definitions-dir=~/.pennyworth
 ```
 
 
