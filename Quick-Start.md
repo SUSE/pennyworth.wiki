@@ -5,7 +5,10 @@
 You can build vagrant boxes in different ways, for pennyworth however at the moment only KIWI is supported as an image build helper.
 
 In order to build a base image a KIWI definition that instructs KIWI on how the image is supposed to look like and how it is going to be installed, is required.
-To build vagrant images a kiwi version >= v5.06.90 is required. A newer KIWI release can be downloaded from the [Virtualization:Appliances repository](https://build.opensuse.org/package/show/Virtualization:Appliances/kiwi).
+
+To install the required packages run: `sudo zypper in kiwi kiwi-desc-vmxboot kiwi-doc` and make sure that the KIWI version is greater than 5.06.90.
+
+A newer KIWI release for different distributions can be downloaded from the [Virtualization:Appliances repository](https://build.opensuse.org/package/show/Virtualization:Appliances/kiwi).
 
 Fortunately there are already a number of existing KIWI definitions available as templates which you can customize according to your needs. A detailed explanation on how to get and modify them can be found in the [KIWI documentation](https://github.com/openSUSE/kiwi/wiki/Building-vagrant-boxes).
 
