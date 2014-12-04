@@ -1,50 +1,53 @@
 # How to create vagrant boxes
 
-###Create a veewee template
+###Create a KIWI template
 
-You can build vagrant boxes in different ways, for pennyworth however at the moment only veewee is supported as an image build helper.
+You can build vagrant boxes in different ways, for pennyworth however at the moment only KIWI is supported as an image build helper.
 
-In order to build a base image a veewee definition that instructs veewee on how the image is supposed to look like and how it is going to be installed, is required. 
+In order to build a base image a KIWI definition that instructs KIWI on how the image is supposed to look like and how it is going to be installed, is required.
+To build vagrant images a kiwi version >= v5.06.90 is required. A newer KIWI release can be downloaded from the [Virtualization:Appliances repository](https://build.opensuse.org/package/show/Virtualization:Appliances/kiwi).
 
-Fortunately there are already a number of existing veewee definitions available as templates which you can customize according to your needs. A detailed explanation on how to get and modify them can be found in the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/basics.md).
+Fortunately there are already a number of existing KIWI definitions available as templates which you can customize according to your needs. A detailed explanation on how to get and modify them can be found in the [KIWI documentation](https://github.com/openSUSE/kiwi/wiki/Building-vagrant-boxes).
 
 The basic steps to get a vagrant base box up and running are:
 
-**Create the Pennyworth veewee directory**
+**Create the Pennyworth KIWI directory**
 
 ```bash
-$> mkdir -p ~/.pennyworth/veewee
-$> cd ~/.pennyworth/veewee/
+$> mkdir -p ~/.pennyworth/kiwi/definitions
+$> cd ~/.pennyworth/kiwi/definitions
 ```
 
-**List definition templates**
 
-```bash
-$> veewee kvm templates
+**Create your own box definition based on the KIWI example**
+
+You can find the KIWI examples for different distributions under `/usr/share/doc/packages/kiwi/examples/`.
+The examples are mostly regular Kiwi images so the key option `format="vagrant"` needs to be part and the following lines added to `type`:
+```
+            <vagrantconfig provider="libvirt" virtualsize="16"/>
+            <size unit="G">10</size>
 ```
 
-You should see a list of available templates.
-
-**Create your own box definition based on a template**
-
-e.g. for openSUSE:  
-
-```bash
-$> veewee kvm define 'mybox' 'openSUSE-12.3-x86_64-NET_EN'
+So for example in case of SLES11SP3 this part would look like:
+```
+      <type image="vmx" filesystem="ext3" boot="vmxboot/suse-SLES11" format="vagrant" bootloader="grub"  kernelcmdline="root=/dev/vda1 disk=/dev/vda nomodeset LOCAL_BOOT=yes">
+            <vagrantconfig provider="libvirt" virtualsize="16"/>
+            <size unit="G">15</size>
+        </type>
 ```
 
-**Edit the definition and adjust it to your needs**
+The option `LOCAL_BOOT=yes` was added to prevent Kiwi from entering stage 2 so no additional steps are run on the first image run.
 
-You will find the definition file at _~/.pennyworth/veewee/definitions/mybox/_. For details on how to edit it please visit the [Veewee documentation](https://github.com/jedi4ever/veewee/blob/master/doc/customize.md).<br>
-In addition to the definition file there will be other installation method related files in the definitions directory. They differ between operating systems and can also be adjusted to your needs like adding packages or creating a custom partitioning. Please use the corresponding documentation for the respective installation method for details on how to modify the installer settings.
+There is one KIWI example explicitly for Vagrant under `/usr/share/doc/packages/kiwi/examples/extras/suse-13.1/suse-vagrant-box`. This does also build Vagrant images which can be used with Virtualbox.
+
+The KIWI descriptions need to be available in a directory under `~/.pennyworth/kiwi/definitions`. To have one basic description the KIWI Vagrant example can be copied to this path via the command `cp -a /usr/share/doc/packages/kiwi/examples/extras/suse-13.1/suse-vagrant-box ~/.pennyworth/kiwi/definitions/mybox`
+
 
 **Build your box through Pennyworth**
 
 Now you are ready to start the image build. Be aware that the exact installation process is dependent on the template / operating system you choose.
 
-Once the installation is running, you can monitor its progress by connecting to the installer with vncviewer. Depending on the number of already running kvm guests on your system the port might differ. If you only run the veewee box build you usually get access to it with
-
-```vncviewer :0```
+Once the build process is running, you can monitor its progress through the kiwi build log via `tail -f /tmp/pennyworth-kiwi-builds/kiwi-terminal-output.log`
 
 Start the image build with
 
@@ -63,17 +66,11 @@ Creating base images...
 ```
 
 You can also watch the pennyworth log at /tmp/pennyworth.log at this time.<br>
-Be advised that many automated installers require installation config file(s) to be provided via a webserver. This is handled by veewee just fine, as long as you have port 8888 opened between your local system and the virtual network card in the VM.
-You can open that port for the network interface of the guest using iptables: 
-```
-iptables -I INPUT -p tcp --dport 8888 -j ACCEPT -i <virtual interface of guest>
-```
-
 
 
 **Import your locally built image into Pennyworth**
 
-Once the build succeeded you will have a base box image at _pennyworth/veewee/mybox.box_ which you can now import into Pennyworth:
+Once the build succeeded you will have a base box image at _pennyworth/kiwi/mybox.box_ which you can now import into Pennyworth:
 
 ```bash
 $> pennyworth import-base --definitions-dir=~/.pennyworth
@@ -107,9 +104,6 @@ You can now check if everything is setup correctly with ```$> pennyworth list```
 $> pennyworth list
 Vagrant box definitions managed by pennyworth:
   mybox
-
-Downloaded distribution ISOs:
-  openSUSE-12.3-86_64.iso
 
 Available Vagrant boxes:
   mybox                      (libvirt)
