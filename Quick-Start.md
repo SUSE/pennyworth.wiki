@@ -76,7 +76,7 @@ You can also watch the pennyworth log at /tmp/pennyworth.log at this time.<br>
 Once the build succeeded you will have a base box image at _pennyworth/kiwi/mybox.box_ which you can now import into Pennyworth:
 
 ```bash
-$> pennyworth import-base --definitions-dir=~/.pennyworth
+$> pennyworth --definitions-dir=~/.pennyworth import-base
 ```
 
 
