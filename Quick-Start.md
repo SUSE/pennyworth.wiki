@@ -168,7 +168,7 @@ describe "Write Hello World to file" do
 end
 ```
 
-Save the code to mytest.rb.
+Save the code to mytest.spec.
 
 ### Run the test and see it fail
 
@@ -217,6 +217,7 @@ In our example it's sufficient to have a script called _create_a_file.sh_ with t
 #!/bin/sh 
 echo "Hello World" > /tmp/testfile
 ````
+Save this file to the same directory as mytest.spec and do not forget to set the 755 permissions.
 
 ### Rerun the test and watch it pass
 
